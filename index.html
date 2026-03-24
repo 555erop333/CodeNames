@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Codenames - Играй с друзьями онлайн! Классическая настольная игра в браузере с русскими словами.">
+    <title>Codenames | Кодовые Имена</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕵️</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Codenames</h1>
+            <p>Кодовые Имена — играй с друзьями!</p>
+        </header>
+
+        <!-- Setup Screen -->
+        <main id="setup-screen" class="setup-screen">
+            <div class="setup-card">
+                <h2>🎮 Новая игра</h2>
+                
+                <div class="form-group">
+                    <label>Размер поля</label>
+                    <div class="grid-size-options">
+                        <button class="grid-size-btn" data-size="4">4×4</button>
+                        <button class="grid-size-btn active" data-size="5">5×5</button>
+                        <button class="grid-size-btn" data-size="6">6×6</button>
+                        <button class="grid-size-btn" data-size="7">7×7</button>
+                    </div>
+                </div>
+
+                <button id="new-game-btn" class="btn btn-primary btn-full">
+                    🚀 Начать игру
+                </button>
+            </div>
+        </main>
+
+        <!-- Game Screen -->
+        <main id="game-screen" class="game-screen">
+            <!-- Game Header with Scores -->
+            <div class="game-header">
+                <div class="team-score red">
+                    <span>🔴 Красные</span>
+                    <span class="count" id="red-count">0</span>
+                </div>
+                
+                <div class="current-turn">
+                    <span class="label">Ход команды</span>
+                    <span class="team red">Красные</span>
+                </div>
+                
+                <div class="team-score blue">
+                    <span class="count" id="blue-count">0</span>
+                    <span>Синие 🔵</span>
+                </div>
+            </div>
+
+            <!-- Game Controls -->
+            <div class="game-controls">
+                <div class="role-toggle">
+                    <button class="role-btn active" data-role="player">👤 Агент</button>
+                    <button class="role-btn" data-role="spymaster">🕵️ Капитан</button>
+                </div>
+                
+                <button id="end-turn-btn" class="btn btn-secondary">
+                    ⏭️ Завершить ход
+                </button>
+                
+                <button id="copy-link-btn" class="btn btn-secondary">
+                    🔗 Поделиться
+                </button>
+                
+                <button id="back-btn" class="btn btn-secondary">
+                    🏠 Меню
+                </button>
+            </div>
+
+            <!-- Game Board -->
+            <div id="game-board" class="game-board">
+                <!-- Cards will be generated here -->
+            </div>
+
+            <!-- Game Info -->
+            <div class="game-info">
+                <div class="info-card">
+                    <div class="label">Как играть</div>
+                    <div class="value">Капитан даёт подсказку, агенты угадывают слова своей команды</div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Game End Modal -->
+        <div id="game-modal" class="modal-overlay">
+            <div class="modal">
+                <h2>🎉 Победа!</h2>
+                <p>Поздравляем победителей!</p>
+                <div class="modal-actions">
+                    <button id="modal-new-game" class="btn btn-primary">
+                        🔄 Новая игра
+                    </button>
+                    <button id="modal-continue" class="btn btn-secondary">
+                        👁️ Смотреть поле
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Codenames — настольная игра Влади Хватила</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="words.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
